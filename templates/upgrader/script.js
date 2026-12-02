@@ -1,3 +1,20 @@
+/* Заглушки до загрузки skins.js — чтобы script.js не падал */
+window.SKINS_DB = window.SKINS_DB || [];
+window.GameSkins = window.GameSkins || {
+    priceOf: function () { return 250; },
+    onPick: null
+};
+// страховка: создаём отсутствующие элементы, чтобы render не падал
+(function () {
+    if (!document.getElementById('emptyText')) {
+        var d = document.createElement('span');
+        d.id = 'emptyText';
+        d.textContent = 'Инвентарь пуст';
+        d.style.display = 'none';
+        document.body.appendChild(d);
+    }
+})();
+
 // ===== применение конфига покупателя =====
 (async function applyConfig() {
     try {
@@ -164,9 +181,11 @@ function feedRow(own, from, to, ok) {
     while (F.children.length > 6) F.lastChild.remove();
 }
 function fakeFeed() {
+    if (!SHOP.length) return;
     const a = SHOP[Math.floor(Math.random() * SHOP.length)], b = SHOP[Math.floor(Math.random() * SHOP.length)];
     feedRow(false, a.name, b.name, Math.random() < .4);
 }
+
 for (let i = 0; i < 4; i++)fakeFeed();
 setInterval(fakeFeed, 6000);
 
@@ -204,8 +223,9 @@ function render() {
     $('sector').style.setProperty('--span', (c == null ? 0 : c * 3.6) + 'deg');
 }
 function itemCard(i, sel, side) {
-    return `<div class="item ${sel ? 'sel' : ''} ${side === 's' ? 'owned' : ''}" style="--rc:${i.rc}" data-id="${i.id}"><span class="ic"><i class="${i.kn ? 'kn' : ''}"></i></span><span class="nm">${i.name}</span><span class="pr">${fmt(i.price)} ₽</span></div>`;
+    return `<div class="item ${sel ? 'sel' : ''} ${side === 's' ? 'owned' : ''}" style="--rc:${i.rc}" data-id="${i.id}"><span class="ic">${i.img ? `<img src="${i.img}" alt="">` : `<i class="${i.kn ? 'kn' : ''}"></i>`}</span><span class="nm">${i.name}</span><span class="pr">${fmt(i.price)} ₽</span></div>`;
 }
+
 function pick(side, id) {
     if (busy) return;
     if (side === 's') { stakeId = (stakeId === id ? null : id) } else { targetId = (targetId === id ? null : id) }
@@ -213,7 +233,9 @@ function pick(side, id) {
 }
 document.querySelectorAll('.lpt[data-tab]').forEach(b => b.onclick = () => { leftTab = b.dataset.tab; render() });
 ['pMin', 'pMax', 'sName'].forEach(id => $(id).oninput = render);
-$('goShop').onclick = () => { leftTab = 'shop'; render() };
+const gs = $('goShop');
+if (gs) gs.onclick = () => { leftTab = 'shop'; render() };
+
 
 // ежедневный бонус
 $('bonusBtn').onclick = () => {
@@ -380,3 +402,4 @@ function withdraw() {
     render();
 }
 render();
+if (window.GameSkins) window.GameSkins.onReady = function () { render(); };

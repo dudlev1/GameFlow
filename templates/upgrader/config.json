@@ -1,0 +1,60 @@
+{
+    "sound": {
+        "win": "https://site.com/sounds/win.mp3",
+        "lose": "https://site.com/sounds/lose.mp3",
+        "spin": "https://site.com/sounds/spin.mp3"
+    },
+    "accent": "#ff4757",
+    "accent2": "#ff6b81",
+    "bg1": "#1e1e2e",
+    "bg2": "#2d2d44",
+    "radius": 16,
+    "glowColor": "#ff4757",
+    "cardGlow": 20,
+    "gauge": {
+        "size": 280,
+        "thick": 12,
+        "glow": 15,
+        "type": "square",
+        "anim": "spin"
+    },
+    "btn": {
+        "radius": 8,
+        "glow": 10
+    },
+    "inv": {
+        "grid": 4
+    },
+    "shop": {
+        "grid": 5
+    },
+    "tgt": {
+        "grid": 3
+    },
+    "controls": {
+        "quick": false,
+        "sound": true
+    },
+    "stats": {
+        "show": true
+    },
+    "profile": {
+        "show": true
+    },
+    "feed": {
+        "show": true
+    },
+    "logoText": "GameFlow Upgrader",
+    "pageTitle": "Апгрейд скинов",
+    "tabInv": "Инвентарь",
+    "tabShop": "Магазин",
+    "tabTgt": "Цель",
+    "tabFeed": "Лента",
+    "stakeLabel": "Ставка",
+    "btnText": "Крутить",
+    "depText": "Пополнить баланс",
+    "emptyText": "Ваш инвентарь пуст",
+    "st1": "Выберите скин для ставки",
+    "st2": "Выберите целевой скин",
+    "st3": "Шанс апгрейда"
+}

@@ -977,3 +977,10 @@ body.snd-off .mini2:nth-child(2) {
 ::-webkit-scrollbar-track {
     background: transparent
 }
+
+.ic img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block
+}
