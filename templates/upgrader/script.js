@@ -135,20 +135,8 @@ if (window.self === window.top) {
 }
 
 // ===== данные =====
-const SHOP = [
-    { id: 101, name: 'P250 | Sand', price: 150, rc: '#4b69ff' },
-    { id: 102, name: 'MP9 | Ruby', price: 380, rc: '#4b69ff' },
-    { id: 103, name: 'Nova | Wild', price: 520, rc: '#4b69ff' },
-    { id: 104, name: 'Glock | Neon', price: 640, rc: '#8847ff' },
-    { id: 105, name: 'AK-47 | Slate', price: 950, rc: '#8847ff' },
-    { id: 106, name: 'Famas | Roll', price: 1100, rc: '#8847ff' },
-    { id: 107, name: 'M4A1 | Cyber', price: 1450, rc: '#eb4b4b' },
-    { id: 108, name: 'USP | Kill', price: 1900, rc: '#eb4b4b' },
-    { id: 109, name: 'AWP | Atheris', price: 2600, rc: '#eb4b4b' },
-    { id: 110, name: 'Deagle | Blaze', price: 3400, rc: '#eb4b4b' },
-    { id: 111, name: 'Karambit | Fade', price: 5000, rc: '#eb4b4b', kn: 1 },
-    { id: 112, name: 'Butterfly | Doppler', price: 7500, rc: '#eb4b4b', kn: 1 },
-];
+const SHOP = window.SKINS_DB;
+
 const MARGIN = 0.9;
 const NICKS = ['DarkWolf', 'Neon_77', 'SK1LLER', 'Максон', 'zElot', 'Frostbite', 'KpoT', 'TurboMax', 'NightRider', 'ACE_1337'];
 let balance = 2500, busy = false, bonusTaken = false;
