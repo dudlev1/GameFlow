@@ -201,7 +201,8 @@ function render() {
     $('lpShop').hidden = leftTab !== 'shop';
     $('lpInv').innerHTML = inv.length
         ? `<div class="items">${inv.map(i => itemCard(i, stakeId === i.id, 's')).join('')}</div><div class="shop-foot">Скинов: ${inv.length}</div>`
-        : `<div class="empty"><div class="empty-ic">📦</div><p>${$('emptyText').textContent}</p><button class="mini-btn" id="goShop2">Перейти в магазин</button></div>`;
+        : `<div class="empty"><div class="empty-ic">📦</div><p>Инвентарь пуст</p><button class="mini-btn" id="goShop2">Перейти в магазин</button></div>`;
+
     $('lpInv').querySelectorAll('.item').forEach(el => el.onclick = () => pick('s', +el.dataset.id));
     const g = $('goShop2'); if (g) g.onclick = () => { leftTab = 'shop'; render() };
     const mn = parseFloat($('pMin').value) || 0, mx = parseFloat($('pMax').value) || Infinity;
