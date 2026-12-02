@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKINUP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="mode-circle anim-arrow inv-glow tgt-glow">
+    <header class="hdr" data-edit="header">
+        <div class="logo" data-edit="logo">
+            <span class="logo-badge">▲</span>
+            <span class="logo-text" id="logoText">SKINUP</span>
+        </div>
+        <div class="xp-wrap" data-edit="xp">
+            <div class="xp-fill" id="xpFill"></div><span id="xpText">LVL 3</span>
+        </div>
+        <div class="hdr-right" data-edit="balance">
+            <button class="bonus" id="bonusBtn">🎁 Бонус +500 ₽</button>
+            <span class="online"></span>
+            <span class="balance"><b id="bal">2500</b> ₽</span>
+            <button class="deposit"><span id="depText">Пополнить</span></button>
+            <div class="avatar" data-edit="profile" id="avatarBtn" title="Профиль">U</div>
+        </div>
+    </header>
+
+    <main class="lay">
+        <h1 class="pg-title" id="pageTitle" data-edit="texts">АПГРЕЙД СКИНОВ</h1>
+
+        <section class="game">
+            <div class="panel left" data-edit="inventory" id="leftPanel">
+                <div class="lptabs">
+                    <button class="lpt on" data-tab="inv" id="tabInv">🎒 Инвентарь</button>
+                    <button class="lpt" data-tab="shop" id="tabShop">🛒 Магазин</button>
+                </div>
+                <div class="lp-body" id="lpInv">
+                    <div class="empty">
+                        <div class="empty-ic">📦</div>
+                        <p id="emptyText">Инвентарь пуст</p>
+                        <button class="mini-btn" id="goShop">Перейти в магазин</button>
+                    </div>
+                </div>
+                <div class="lp-body" id="lpShop" hidden>
+                    <div class="search-row">
+                        <input id="pMin" type="number" placeholder="от, ₽" min="0">
+                        <span class="sep">—</span>
+                        <input id="pMax" type="number" placeholder="до, ₽" min="0">
+                        <input id="sName" type="text" placeholder="Поиск…" class="grow">
+                    </div>
+                    <div class="items shop" id="shopList"></div>
+                    <div class="shop-foot"><span id="shopCnt"></span></div>
+                </div>
+            </div>
+
+            <div class="center-col">
+                <div class="gauge-zone" data-edit="gauge" id="gaugeZone">
+                    <div class="ring-track"></div>
+                    <div class="sector" id="sector"></div>
+                    <div class="needle-arm" id="arm">
+                        <div class="needle"></div>
+                    </div>
+                    <div class="ring-center">
+                        <div class="chance" id="chanceText">—%</div>
+                        <div class="chance-sub" id="chanceSub">выберите скины</div>
+                    </div>
+                </div>
+                <div class="under" data-edit="controls">
+                    <div class="stake-line"><span id="stakeSumLbl">Ставка</span><b id="underSum">—</b></div>
+                    <button class="up-btn" id="goBtn" disabled><span id="btnText">▲ Апгрейдить</span></button>
+                    <div class="mult">
+                        <button class="m" data-mult="2">x2</button>
+                        <button class="m" data-mult="4">x4</button>
+                        <button class="m" data-mult="8">x8</button>
+                        <button class="m q" data-ch="35">35%</button>
+                        <button class="m q" data-ch="55">55%</button>
+                        <button class="m q" data-ch="75">75%</button>
+                    </div>
+                    <div class="extras">
+                        <button class="mini2" id="quickBtn">⚡ Быстро: выкл</button>
+                        <button class="mini2" id="sndBtn">🔊 Звук</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" data-edit="targets">
+                <div class="lptabs"><span class="lpt on" id="tabTgt">🎯 Цель апгрейда</span></div>
+                <div class="items" id="tgt"></div>
+            </div>
+        </section>
+
+        <section class="feed-panel" data-edit="feed">
+            <div class="lptabs"><span class="lpt on" id="tabFeed">🔥 Живая лента апгрейдов</span></div>
+            <div class="feed" id="feed"></div>
+        </section>
+    </main>
+
+    <footer class="stats-bar" data-edit="stats" id="statsBar">
+        <div>👥 <b>2 725</b><span id="st1">онлайн</span></div>
+        <div>🎁 <b>652 066 184</b><span id="st2">апгрейдов</span></div>
+        <div>💎 <b>943 163</b><span id="st3">призов</span></div>
+    </footer>
+
+    <div class="pfall" id="profOverlay">
+        <div class="pf">
+            <div class="pf-head">
+                <div class="avatar big">U</div>
+                <div class="pf-id"><b>Игрок #4021</b><span id="pfLvl">уровень 3 · демо-аккаунт</span></div>
+                <button class="pf-close" id="pfClose">✕</button>
+            </div>
+            <div class="pf-tabs">
+                <button class="pft on" data-pf="stats">Обзор</button>
+                <button class="pft" data-pf="hist">История апгрейдов</button>
+                <button class="pft" data-pf="steam">Вывод в Steam</button>
+            </div>
+            <div class="pf-body" id="pfBody"></div>
+        </div>
+    </div>
+
+    <div class="arena-overlay" id="arenaOverlay">
+        <div class="arena" id="arenaBox">
+            <div class="zone" id="zone">50%</div>
+            <div class="ball" id="ball"></div>
+        </div>
+        <div class="arena-hint">Шарик летает, пока не остановится…</div>
+    </div>
+
+    <div class="fly-zone" id="flyZone"></div>
+    <script src="script.js"></script>
+    <script src="extras.js"></script>
+</body>
+
+</html>

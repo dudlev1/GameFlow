@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameFlow — шаблон апгрейдера скинов</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <canvas id="bg"></canvas>
+    <div class="orb o1"></div>
+    <div class="orb o2"></div>
+    <div class="orb o3"></div>
+
+    <section class="hero">
+        <div class="hero-text">
+            <div class="badge">GameFlow · Шаблон игрового сайта</div>
+            <h1>Запусти <span class="grad">свой апгрейдер</span><br>за один вечер</h1>
+            <p>Живой редактор: кликай по элементам и меняй цвета, тексты, размеры и раскладку в реальном времени — без
+                единой строчки кода. Перед покупкой поиграй в демо.</p>
+            <div class="hero-btns">
+                <a class="btn btn-main" href="#catalog">Настроить шаблон</a>
+                <a class="btn btn-ghost" href="#how">Как это работает</a>
+            </div>
+        </div>
+
+        <!-- Новый блок: огромный GameFlow по центру -->
+        <div class="hero-brand-big">GameFlow</div>
+
+
+    </section>
+
+    <div class="ticker">
+        <div class="ticker-track" id="ticker"></div>
+    </div>
+
+    <section class="stats">
+        <div class="stat"><b data-count="100">0</b><span>настроек в редакторе</span></div>
+        <div class="stat"><b data-count="1">0</b><span>шаблон — ещё больше в работе</span></div>
+        <div class="stat"><b data-count="15">0</b><span>минут на настройку</span></div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <h2>Каталог шаблонов</h2>
+        <div class="cards">
+            <div class="tpl-card">
+                <div class="tpl-visual upgrader-visual">
+                    <div class="fake-gauge"></div>
+                </div>
+                <div class="tpl-info">
+                    <h3>Апгрейдер скинов</h3>
+                    <p>Круг со стрелкой и квадрат с шариком, XP-уровни, живая лента, магазин и инвентарь, звук и быстрый
+                        режим.</p>
+                    <div class="tpl-foot">
+                        <span class="price">500 ₽</span>
+                        <span class="tpl-actions">
+                            <a class="cta" href="configurator.html?tpl=upgrader">Настроить →</a>
+                            <a class="cta play" href="templates/upgrader/index.html">▶ Играть</a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Почему GameFlow</h2>
+        <div class="feat-row">
+            <div class="feat"><b>⚡</b>
+                <p><strong>Мгновенная выдача</strong><br>Архив с готовым сайтом приходит сразу после оплаты</p>
+            </div>
+            <div class="feat"><b>🖱️</b>
+                <p><strong>Редактор с мышкой</strong><br>Двигай элементы и тяни за края, как в PowerPoint</p>
+            </div>
+            <div class="feat"><b>🎮</b>
+                <p><strong>Демо перед покупкой</strong><br>Пощупай шаблон целиком, потом решай</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how" id="how">
+        <h2>Как это работает</h2>
+        <div class="steps">
+            <div class="step"><b>1</b>
+                <p>Играешь в демо апгрейдера</p>
+            </div>
+            <div class="step"><b>2</b>
+                <p>Настраиваешь цвета, тексты и раскладку в редакторе</p>
+            </div>
+            <div class="step"><b>3</b>
+                <p>Оплачиваешь и скачиваешь готовый архив сайта</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="gameflow-footer">
+        <div class="footer-brand">GameFlow © 2026</div>
+        <div class="footer-info">
+            <span class="info-item">ИП Митрофанов Татьяна Викторовна</span>
+            <span class="separator">·</span>
+            <span class="info-item">ИНН 505101546663</span>
+            <span class="separator">·</span>
+            <span class="info-item">ОГРНИП 325774600727141</span>
+        </div>
+        <a href="mailto:dudlev730@gmail.com" class="footer-link">dudlev730@gmail.com</a>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameFlow — редактор шаблона</title>
+    <link rel="stylesheet" href="configurator.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <a class="back" href="index.html">← В магазин</a>
+        <div class="topbar-title" id="topbarTitle">Редактор</div>
+        <div class="topbar-actions">
+            <button class="btn ghost" id="playBtn">▶ Играть</button>
+            <button class="btn ghost" id="dlBtn">Скачать config.json</button>
+            <button class="btn main" id="buyBtn">Купить за 500 ₽</button>
+        </div>
+    </header>
+
+    <main class="stage">
+        <iframe id="preview"></iframe>
+    </main>
+
+    <div class="chips" id="chips"></div>
+
+    <aside class="panel" id="panel">
+        <div class="panel-head"><span id="panelTitle">Настройки</span><button id="closePanel">✕</button></div>
+        <div class="panel-body" id="panelBody"></div>
+    </aside>
+
+    <script src="js/configurator.js"></script>
+</body>
+
+</html>
